@@ -71,6 +71,12 @@ redirect_uri = ""
 # or any other third-party OIDC providers.
 url = ""
 
+[auth.external.google]
+enabled = true
+client_id = "SUPABASE_GOOGLE_CLIENT_ID"
+secret = "SUPABASE_GOOGLE_CLIENT_SECRET"
+redirect_uri = ""
+
 [auth.email.template.invite]
 subject = "You are invited to Makerkit"
 content_path = "./supabase/templates/invite-user.html"

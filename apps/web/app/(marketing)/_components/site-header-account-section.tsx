@@ -52,13 +52,18 @@ function SuspendedPersonalAccountDropdown(props: { user: JwtPayload | null }) {
 
   if (userData) {
     return (
-      <PersonalAccountDropdown
-        showProfileName={false}
-        paths={paths}
-        features={features}
-        user={userData}
-        signOutRequested={() => signOut.mutateAsync()}
-      />
+      <div className="flex items-center gap-4">
+        <Button asChild variant="outline" className="hidden md:flex">
+          <Link href="/posts/create">Create Post</Link>
+        </Button>
+        <PersonalAccountDropdown
+          showProfileName={false}
+          paths={paths}
+          features={features}
+          user={userData}
+          signOutRequested={() => signOut.mutateAsync()}
+        />
+      </div>
     );
   }
 

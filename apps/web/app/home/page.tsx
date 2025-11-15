@@ -1,15 +1,11 @@
-import { PageBody, PageHeader } from '@kit/ui/page';
+import { redirect } from 'next/navigation';
 
-import { DashboardDemo } from '~/home/_components/dashboard-demo';
+import pathsConfig from '~/config/paths.config';
 
+/**
+ * Redirect /home to blog homepage
+ * This route exists for backward compatibility and settings access
+ */
 export default function HomePage() {
-  return (
-    <>
-      <PageHeader description={'Your SaaS at a glance'} />
-
-      <PageBody>
-        <DashboardDemo />
-      </PageBody>
-    </>
-  );
+  redirect(pathsConfig.app.home);
 }

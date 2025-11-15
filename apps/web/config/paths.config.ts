@@ -25,7 +25,7 @@ const pathsConfig = PathsSchema.parse({
     passwordUpdate: '/update-password',
   },
   app: {
-    home: '/home',
+    home: '/', // Blog homepage instead of Makerkit dashboard
     profileSettings: '/home/settings',
   },
 } satisfies z.infer<typeof PathsSchema>);

@@ -1,343 +1,558 @@
-![Makerkit - Next.js Supabase SaaS Starter Kit \[Lite version\]](apps/web/public/images/makerkit.webp)
+# Blog Application - Next.js + Makerkit + Supabase
 
-# NEW! Next.js Supabase SaaS Starter Kit (Lite)
+A fully functional blog application built with Next.js 15, Makerkit (authentication template), and Supabase. This application allows users to view blog posts, read individual entries, and create new posts after authentication.
 
-Start building your SaaS faster with our Next.js 15 + Supabase starter kit.
+## 🚀 Features
 
-👉 **Looking for a full-featured SaaS Starter Kit?** [Check out the complete version](https://makerkit.dev)
+### Core Features
+- ✅ **Homepage**: Paginated list of blog posts (5 per page) showing title, excerpt, published date, and author name
+- ✅ **Post Details Page**: View full blog post with title, body, author information, and published date
+- ✅ **Create Post Page**: Authenticated users can create new blog posts with title and body
+- ✅ **Delete Post**: Authors can delete their own posts with confirmation dialog
+- ✅ **Pagination**: URL-based pagination with navigation controls
+- ✅ **Author Display**: Shows author name/email with fallback for OAuth users
 
-⭐️ **Why Developers Trust Makerkit:**
-- Production-grade architecture decisions
-- Comprehensive TypeScript setup
-- Modern stack: Next.js 15, Supabase, TailwindCSS v4
-- Quality Code tooling: ESLint v9, Prettier, strict TypeScript, etc.
-- Regular updates and active maintenance
+### Authentication Methods
+- ✅ **Email/Password**: Traditional email and password authentication
+- ✅ **Google OAuth**: Sign in with Google account via Supabase
+- ✅ **Email OTP (Magic Link)**: Passwordless authentication via email
 
-PS: the documentation for this kit is still being updated, so please check back later for more details.
+### Bonus Features Implemented
+- ✅ **ISR (Incremental Static Regeneration)**: Homepage and post detail pages use ISR with 60-second revalidation
+- ✅ **Form Validation**: Zod schema validation with React Hook Form integration
+- ✅ **Optimistic UI Updates**: Immediate UI feedback when creating posts
+- ✅ **Profile Dropdown**: User profile dropdown with logout and profile info in header
+- ✅ **Slug Generation**: Automatic URL-friendly slug generation from post titles
+- ✅ **Row Level Security (RLS)**: Database-level security policies for posts
 
-## What's Included
+## 🛠️ Tech Stack
 
-### Core Architecture
-- 🏗️ Next.js 15 + Turborepo monorepo setup
-- 🎨 Shadcn UI components with TailwindCSS v4
-- 🔐 Supabase authentication & basic DB
-- 🌐 i18n translations (client + server)
-- ✨ Full TypeScript + ESLint v9 + Prettier configuration
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Database & Backend**: [Supabase](https://supabase.com/)
+- **Authentication**: [Makerkit](https://makerkit.dev) + Supabase Auth
+- **UI Components**: [Shadcn UI](https://shadcn.com/) + [Tailwind CSS](https://tailwindcss.com/)
+- **Data Fetching**: [React Query (TanStack Query)](https://tanstack.com/query/latest)
+- **Form Handling**: [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)
+- **Type Safety**: TypeScript
+- **Monorepo**: [Turborepo](https://turborepo.org/)
+- **Package Manager**: PNPM
 
-### Key Features
-- 👤 User authentication flow
-- ⚙️ User profile & settings
-- 📱 Responsive marketing pages
-- 🔒 Protected routes
-- 🎯 Basic test setup with Playwright
+## 📋 Prerequisites
 
-### Technologies
+Before you begin, ensure you have the following installed:
 
-This starter kit provides core foundations:
+- **Node.js**: 18.x or later (preferably the latest LTS version)
+- **Docker**: Required for running Supabase locally
+- **PNPM**: Package manager (install via `npm install -g pnpm`)
 
-🛠️ **Technology Stack**:
-- [Next.js 15](https://nextjs.org/): A React-based framework for server-side rendering and static site generation.
-- [Tailwind CSS](https://tailwindcss.com/): A utility-first CSS framework for rapidly building custom designs.
-- [Supabase](https://supabase.com/): A realtime database for web and mobile applications.
-- [i18next](https://www.i18next.com/): A popular internationalization framework for JavaScript.
-- [Turborepo](https://turborepo.org/): A monorepo tool for managing multiple packages and applications.
-- [Shadcn UI](https://shadcn.com/): A collection of components built using Tailwind CSS.
-- [Zod](https://github.com/colinhacks/zod): A TypeScript-first schema validation library.
-- [React Query](https://tanstack.com/query/v4): A powerful data fetching and caching library for React.
-- [Prettier](https://prettier.io/): An opinionated code formatter for JavaScript, TypeScript, and CSS.
-- [Eslint](https://eslint.org/): A powerful linting tool for JavaScript and TypeScript.
-- [Playwright](https://playwright.dev/): A framework for end-to-end testing of web applications.
+> ⚠️ **Important**: Make sure you have a Docker daemon running on your machine. This is required for the Supabase CLI to work.
 
-This kit is a trimmed down version of the [full version of this SaaS Starter Kit](https://makerkit.dev). It is a good way to evaluate small part of the full kit, or to simply use it as a base for your own project.
+## 🚀 Getting Started
 
-## Comparing Lite vs Full Version
-
-The lite kit is perfect for:
-- Evaluating our code architecture and patterns
-- Building basic SaaS prototypes
-- Learning our tech stack approach
-- Building a basic SaaS tool
-
-The [full version](https://makerkit.dev) adds production features:
-- 💳 Complete billing and subscription system
-- 👥 Team accounts and management
-- 📧 Mailers and Email Templates (Nodemailer, Resend, etc.)
-- 📊 Analytics (GA, Posthog, Umami, etc.)
-- 🔦 Monitoring providers (Sentry, Baselime, etc.)
-- 🔐 Production database schema
-- ✅ Comprehensive test suite
-- 🔔 Realtime Notifications
-- 📝 Blogging system
-- 💡 Documentation system
-- ‍💻 Super Admin panel
-- 🕒 Daily updates and improvements
-- 🐛 Priority bug fixes
-- 🤝 Support
-- ⭐️ Used by 1000+ developers
-- 💪 Active community members
-- 🏢 Powers startups to enterprises
-
-[View complete feature comparison →](https://makerkit.dev/#pricing)
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18.x or later (preferably the latest LTS version)
-- Docker
-- PNPM
-
-Please make sure you have a Docker daemon running on your machine. This is required for the Supabase CLI to work.
-
-### Installation
-
-#### 1. Clone this repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/makerkit/next-supabase-saas-kit-lite.git
+git clone <your-repository-url>
+cd blog-app
 ```
 
-#### 2. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 pnpm install
 ```
 
-#### 3. Start Supabase
+### 3. Set Up Environment Variables
 
-Please make sure you have a Docker daemon running on your machine.
+Copy the example environment file and configure it:
 
-Then run the following command to start Supabase:
+```bash
+cd apps/web
+cp env.local.example .env.local
+```
+
+Edit `.env.local` and update the following variables:
+
+```env
+# Site Configuration
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_SITE_TITLE=Makerkit Blog
+NEXT_PUBLIC_SITE_DESCRIPTION=An authenticated blog built with Makerkit, Next.js, and Supabase.
+NEXT_PUBLIC_PRODUCT_NAME=Makerkit Blog
+
+# Supabase Configuration (local development)
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<will-be-provided-after-starting-supabase>
+SUPABASE_SERVICE_ROLE_KEY=<will-be-provided-after-starting-supabase>
+
+# Auth Feature Flags
+NEXT_PUBLIC_AUTH_PASSWORD=true
+NEXT_PUBLIC_AUTH_MAGIC_LINK=true
+NEXT_PUBLIC_DISPLAY_TERMS_AND_CONDITIONS_CHECKBOX=false
+
+# Google OAuth Configuration (for production)
+SUPABASE_GOOGLE_CLIENT_ID=<your-google-client-id>
+SUPABASE_GOOGLE_CLIENT_SECRET=<your-google-client-secret>
+```
+
+> 💡 **Note**: The Supabase keys will be automatically generated when you start Supabase locally. You can find them in the terminal output or in the Supabase Dashboard.
+
+### 4. Start Supabase Locally
+
+From the project root, run:
 
 ```bash
 pnpm run supabase:web:start
 ```
 
-Once the Supabase server is running, please access the Supabase Dashboard using the port in the output of the previous command. Normally, you find it at [http://localhost:54323](http://localhost:54323).
+This will:
+- Start Docker containers for Supabase services
+- Create a local Supabase instance
+- Apply database migrations
+- Seed the database
 
-You will also find all the Supabase services printed in the terminal after the command is executed.
+Once Supabase is running, you'll see output with:
+- **Supabase Dashboard URL**: Usually `http://localhost:54323`
+- **API URL**: `http://127.0.0.1:54321`
+- **Anon Key**: Copy this to your `.env.local` file
+- **Service Role Key**: Copy this to your `.env.local` file
 
-##### Stopping Supabase
+**Access the Supabase Dashboard**: Open `http://localhost:54323` in your browser to view the local Supabase instance.
 
-To stop the Supabase server, run the following command:
+### 5. Generate TypeScript Types
+
+After starting Supabase, generate TypeScript types for the database:
 
 ```bash
-pnpm run supabase:web:stop
+pnpm run supabase:web:typegen
 ```
 
-##### Resetting Supabase
+This will generate types for the `posts` table and other database objects.
 
-To reset the Supabase server, run the following command:
+### 6. Start the Development Server
 
-```bash
-pnpm run supabase:web:reset
-```
-
-##### More Supabase Commands
-
-For more Supabase commands, see the [Supabase CLI documentation](https://supabase.com/docs/guides/cli).
-
-```
-# Create new migration
-pnpm --filter web supabase migration new <name>
-
-# Link to Supabase project
-pnpm --filter web supabase link
-
-# Push migrations
-pnpm --filter web supabase db push
-```
-
-#### 4. Start the Next.js application
+From the project root:
 
 ```bash
 pnpm run dev
 ```
 
-The application will be available at http://localhost:3000.
+The application will be available at **http://localhost:3000**.
 
-#### 5. Code Health (linting, formatting, etc.)
+## 🔗 Linking to a Remote Supabase Project
 
-To format your code, run the following command:
+To link your local development environment to a remote Supabase project:
+
+### 1. Create a Supabase Project
+
+1. Go to [https://supabase.com](https://supabase.com)
+2. Sign up or log in
+3. Create a new project
+4. Wait for the project to be provisioned
+
+### 2. Get Your Project Reference
+
+1. In your Supabase project dashboard, go to **Settings** → **General**
+2. Find your **Project Reference ID** (e.g., `abcdefghijklmnop`)
+
+### 3. Link Local to Remote
 
 ```bash
+cd apps/web
+pnpm supabase link --project-ref <your-project-ref>
+```
+
+You'll be prompted to enter your database password (set during project creation).
+
+### 4. Push Migrations to Remote
+
+```bash
+pnpm supabase db push
+```
+
+This will apply all local migrations to your remote Supabase project.
+
+### 5. Update Environment Variables
+
+For production or remote development, update your `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://<your-project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-anon-key>
+SUPABASE_SERVICE_ROLE_KEY=<your-service-role-key>
+```
+
+You can find these values in your Supabase project dashboard under **Settings** → **API**.
+
+### 6. Configure OAuth Providers (Google)
+
+To enable Google OAuth in production:
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new OAuth 2.0 Client ID
+3. Add authorized redirect URI: `https://<your-project-ref>.supabase.co/auth/v1/callback`
+4. Copy the Client ID and Client Secret
+5. In Supabase Dashboard → **Authentication** → **Providers** → **Google**:
+   - Enable Google provider
+   - Paste your Client ID and Client Secret
+   - Save
+6. Update your `.env.local`:
+   ```env
+   SUPABASE_GOOGLE_CLIENT_ID=<your-google-client-id>
+   SUPABASE_GOOGLE_CLIENT_SECRET=<your-google-client-secret>
+   ```
+
+> ⚠️ **Important**: For local development with Google OAuth, add `http://127.0.0.1:54321/auth/v1/callback` as an authorized redirect URI in Google Cloud Console.
+
+## 🔐 Authentication Configuration
+
+This application supports three authentication methods:
+
+### 1. Email/Password Authentication
+
+**Status**: ✅ Enabled by default
+
+**Configuration**: Set in `.env.local`:
+```env
+NEXT_PUBLIC_AUTH_PASSWORD=true
+```
+
+**How it works**:
+- Users sign up with email and password
+- Passwords are securely hashed by Supabase
+- Email verification can be configured in Supabase Dashboard
+
+### 2. Google OAuth
+
+**Status**: ✅ Configured and ready
+
+**Configuration**:
+1. Set up Google OAuth credentials (see "Linking to a Remote Supabase Project" above)
+2. Enable in Supabase Dashboard → Authentication → Providers → Google
+3. Add credentials to `.env.local`
+
+**How it works**:
+- Users click "Sign in with Google"
+- Redirected to Google for authentication
+- Upon success, redirected back to the app
+- User profile is automatically created
+
+**Files**:
+- Configuration: `apps/web/config/auth.config.ts`
+- OAuth callback: `apps/web/app/auth/callback/route.ts`
+
+### 3. Email OTP (Magic Link)
+
+**Status**: ✅ Enabled by default
+
+**Configuration**: Set in `.env.local`:
+```env
+NEXT_PUBLIC_AUTH_MAGIC_LINK=true
+```
+
+**How it works**:
+- Users enter their email address
+- Receive a magic link via email
+- Click the link to sign in (no password required)
+- Link expires after a set time (configurable in Supabase)
+
+**Files**:
+- Sign-in page: `apps/web/app/auth/sign-in/page.tsx`
+- Auth configuration: `apps/web/config/auth.config.ts`
+
+### Authentication Flow
+
+1. **Sign Up/Sign In**: Users access authentication pages at `/auth/sign-in` or `/auth/sign-up`
+2. **OAuth Callback**: OAuth providers redirect to `/auth/callback`
+3. **Session Management**: Supabase handles session management via HTTP-only cookies
+4. **Protected Routes**: Routes like `/posts/create` require authentication
+5. **User Profile**: User information is accessible via `getSupabaseServerClient().auth.getUser()`
+
+### Access Control
+
+- **Public Routes**: Homepage (`/`), post detail pages (`/posts/[slug]`)
+- **Protected Routes**: Create post (`/posts/create`), settings (`/home/settings`)
+- **Row Level Security (RLS)**: Database policies ensure users can only edit/delete their own posts
+
+## 🎯 Bonus Features Explained
+
+### 1. Incremental Static Regeneration (ISR)
+
+**Implementation**: Both the homepage and post detail pages use Next.js ISR with a 60-second revalidation period.
+
+**Files**:
+- Homepage: `apps/web/app/(marketing)/page.tsx`
+- Post detail: `apps/web/app/posts/[slug]/page.tsx`
+
+**How it works**:
+```typescript
+export const revalidate = 60; // Revalidate every 60 seconds
+```
+
+**Benefits**:
+- Faster page loads (pre-rendered at build time)
+- Automatic content updates without full rebuilds
+- Reduced server load
+
+### 2. Form Validation with Zod
+
+**Implementation**: Post creation form uses Zod schemas for validation.
+
+**Files**:
+- Schema: `apps/web/app/posts/create/_components/post-form-schema.ts`
+- Form: `apps/web/app/posts/create/_components/create-post-form.tsx`
+
+**Features**:
+- Title: Required, minimum 3 characters, maximum 200 characters
+- Body: Required, minimum 10 characters
+- Real-time validation feedback
+- Server-side validation for security
+
+**Example**:
+```typescript
+const postSchema = z.object({
+  title: z.string().min(3).max(200),
+  body: z.string().min(10),
+});
+```
+
+### 3. Optimistic UI Updates
+
+**Implementation**: When creating a post, the UI immediately reflects the change before server confirmation.
+
+**Files**:
+- Hook: `apps/web/lib/hooks/use-create-post.ts`
+
+**How it works**:
+1. User submits form
+2. Post immediately appears in the list (optimistic update)
+3. Server request is made in the background
+4. On success: Update is confirmed
+5. On error: Update is rolled back, error is shown
+
+**Benefits**:
+- Instant user feedback
+- Perceived faster performance
+- Better user experience
+
+### 4. Profile Dropdown
+
+**Implementation**: User profile dropdown in the header shows user information and logout option.
+
+**Files**:
+- Component: `apps/web/app/(marketing)/_components/site-header-account-section.tsx`
+- Navigation: `apps/web/app/(marketing)/_components/site-header.tsx`
+
+**Features**:
+- User avatar/initials
+- User name/email
+- Logout button
+- Settings link
+
+### 5. Slug Generation
+
+**Implementation**: Automatic URL-friendly slug generation from post titles.
+
+**Files**:
+- Utility: `apps/web/lib/utils/slug.ts`
+- Usage: `apps/web/lib/hooks/use-create-post.ts`
+
+**Features**:
+- Converts title to lowercase
+- Replaces spaces with hyphens
+- Removes special characters
+- Ensures uniqueness (appends number if duplicate)
+- Example: "Hello World!" → "hello-world"
+
+### 6. Delete Post Functionality
+
+**Implementation**: Authors can delete their own posts with a confirmation dialog.
+
+**Files**:
+- Component: `apps/web/app/posts/[slug]/_components/delete-post-button.tsx`
+- Hook: `apps/web/lib/hooks/use-delete-post.ts`
+
+**Features**:
+- Only visible to post authors
+- Confirmation dialog before deletion
+- Optimistic UI update (post removed immediately)
+- Automatic redirect to homepage after deletion
+
+## 📁 Project Structure
+
+```
+blog-app/
+├── apps/
+│   └── web/                          # Next.js application
+│       ├── app/                      # App Router pages
+│       │   ├── (marketing)/          # Public marketing pages
+│       │   │   ├── page.tsx          # Homepage (blog listing)
+│       │   │   └── _components/      # Marketing components
+│       │   ├── auth/                 # Authentication pages
+│       │   │   ├── sign-in/          # Sign in page
+│       │   │   ├── sign-up/          # Sign up page
+│       │   │   └── callback/         # OAuth callback
+│       │   ├── posts/                # Blog post routes
+│       │   │   ├── [slug]/           # Post detail page
+│       │   │   └── create/           # Create post page (protected)
+│       │   └── home/                 # Protected app pages
+│       │       └── settings/         # User settings
+│       ├── lib/                      # Utility functions
+│       │   ├── server/               # Server-side utilities
+│       │   │   └── posts.ts          # Post fetching logic
+│       │   ├── hooks/                # React hooks
+│       │   │   ├── use-posts.ts      # Posts fetching hook
+│       │   │   ├── use-create-post.ts # Create post hook
+│       │   │   └── use-delete-post.ts # Delete post hook
+│       │   └── utils/                # General utilities
+│       │       └── slug.ts           # Slug generation
+│       ├── supabase/                 # Supabase configuration
+│       │   ├── migrations/           # Database migrations
+│       │   │   └── 20250211120000_posts.sql
+│       │   └── config.toml           # Supabase config
+│       └── config/                   # App configuration
+│           ├── auth.config.ts        # Auth configuration
+│           └── paths.config.ts       # Route paths
+├── packages/                         # Shared packages
+│   ├── features/                     # Feature packages
+│   │   ├── auth/                     # Authentication logic
+│   │   └── accounts/                 # Account management
+│   ├── ui/                           # UI components
+│   └── supabase/                     # Supabase utilities
+└── package.json                      # Root package.json
+```
+
+## 🗄️ Database Schema
+
+### Posts Table
+
+```sql
+create table public.posts (
+    id uuid primary key default extensions.uuid_generate_v4(),
+    title text not null,
+    slug text unique not null,
+    excerpt text,
+    body text not null,
+    author_id uuid not null references auth.users (id) on delete cascade,
+    published_at timestamp with time zone not null default timezone('utc'::text, now()),
+    created_at timestamp with time zone not null default timezone('utc'::text, now()),
+    updated_at timestamp with time zone not null default timezone('utc'::text, now())
+);
+```
+
+### Row Level Security (RLS) Policies
+
+- **Public Read**: Anyone can read posts
+- **Authenticated Create**: Authenticated users can create posts (must be the author)
+- **Authenticated Update**: Users can only update their own posts
+- **Authenticated Delete**: Users can only delete their own posts
+
+## 🔧 Development Commands
+
+### Code Quality
+
+```bash
+# Format code
 pnpm run format:fix
-```
 
-To lint your code, run the following command:
-
-```bash
+# Lint code
 pnpm run lint
-```
 
-To validate your TypeScript code, run the following command:
-
-```bash
+# Type check
 pnpm run typecheck
 ```
 
-Turborepo will cache the results of these commands, so you can run them as many times as you want without any performance impact.
-
-## Project Structure
-
-The project is organized into the following folders:
-
-```
-apps/
-├── web/                  # Next.js application
-│   ├── app/             # App Router pages
-│   │   ├── (marketing)/ # Public marketing pages
-│   │   ├── auth/        # Authentication pages
-│   │   └── home/        # Protected app pages
-│   ├── supabase/        # Database & migrations
-│   └── config/          # App configuration
-│
-packages/
-├── ui/                  # Shared UI components
-└── features/           # Core feature packages
-    ├── auth/           # Authentication logic
-    └── ...
-```
-
-For more information about this project structure, see the article [Next.js App Router: Project Structure](https://makerkit.dev/blog/tutorials/nextjs-app-router-project-structure).
-
-### Environment Variables
-
-You can configure the application by setting environment variables in the `.env.local` file.
-
-Here are the available variables:
-
-| Variable Name | Description | Default Value |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | The URL of your SaaS application | `http://localhost:3000` |
-| `NEXT_PUBLIC_PRODUCT_NAME` | The name of your SaaS product | `Makerkit` |
-| `NEXT_PUBLIC_SITE_TITLE` | The title of your SaaS product | `Makerkit - The easiest way to build and manage your SaaS` |
-| `NEXT_PUBLIC_SITE_DESCRIPTION` | The description of your SaaS product | `Makerkit is the easiest way to build and manage your SaaS. It provides you with the tools you need to build your SaaS, without the hassle of building it from scratch.` |
-| `NEXT_PUBLIC_DEFAULT_THEME_MODE` | The default theme mode of your SaaS product | `light` |
-| `NEXT_PUBLIC_THEME_COLOR` | The default theme color of your SaaS product | `#ffffff` |
-| `NEXT_PUBLIC_THEME_COLOR_DARK` | The default theme color of your SaaS product in dark mode | `#0a0a0a` |
-| `NEXT_PUBLIC_SUPABASE_URL` | The URL of your Supabase project | `http://127.0.0.1:54321` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | The anon key of your Supabase project | ''
-| `SUPABASE_SERVICE_ROLE_KEY` | The service role key of your Supabase project | ''
-
-## Architecture
-
-This starter kit uses a monorepo architecture.
-
-1. The `apps/web` directory is the Next.js application.
-2. The `packages` directory contains all the packages used by the application.
-3. The `packages/features` directory contains all the features of the application.
-4. The `packages/ui` directory contains all the UI components.
-
-For more information about the architecture, please refer to the [Makerkit blog post about Next.js Project Structure](https://makerkit.dev/blog/tutorials/nextjs-app-router-project-structure).
-
-### Marketing Pages
-
-Marketing pages are located in the `apps/web/app/(marketing)` directory. These pages are used to showcase the features of the SaaS and provide information about the product.
-
-### Authentication
-
-Authenticated is backed by Supabase. The `apps/web/app/auth` directory contains the authentication pages, however, the logic is into its own package `@kit/auth` located in `packages/features/auth`.
-
-This package can be used across multiple applications.
-
-### Gated Pages
-
-Gated pages are located in the `apps/web/app/home` directory. Here is where you can build your SaaS pages that are gated by authentication.
-
-### Database
-
-The Supabase database is located in the `apps/web/supabase` directory. In this directory you will find the database schema, migrations, and seed data.
-
-#### Creating a new migration
-To create a new migration, run the following command:
+### Supabase Commands
 
 ```bash
-pnpm --filter web supabase migration new --name <migration-name>
-```
+# Start Supabase locally
+pnpm run supabase:web:start
 
-This command will create a new migration file in the `apps/web/supabase/migrations` directory. 
+# Stop Supabase
+pnpm run supabase:web:stop
 
-#### Applying a migration
-
-Once you have created a migration, you can apply it to the database by running the following command:
-
-```bash
+# Reset Supabase (apply migrations + seed)
 pnpm run supabase:web:reset
-```
 
-This command will apply the migration to the database and update the schema. It will also reset the database using the provided seed data.
+# Generate TypeScript types
+pnpm run supabase:web:typegen
 
-#### Linking the Supabase database
+# Create new migration
+pnpm --filter web supabase migration new --name <migration-name>
 
-Linking the local Supabase database to the Supabase project is done by running the following command:
+# Link to remote Supabase project
+pnpm --filter web supabase link --project-ref <project-ref>
 
-```bash
-pnpm --filter web supabase db link
-```
-
-This command will link the local Supabase database to the Supabase project.
-
-#### Pushing the migration to the Supabase project
-
-After you have made changes to the migration, you can push the migration to the Supabase project by running the following command:
-
-```bash
+# Push migrations to remote
 pnpm --filter web supabase db push
 ```
 
-This command will push the migration to the Supabase project. You can now apply the migration to the Supabase database.
-
-## Going to Production
-
-#### 1. Create a Supabase project
-
-To deploy your application to production, you will need to create a Supabase project.
-
-#### 2. Push the migration to the Supabase project
-
-After you have made changes to the migration, you can push the migration to the Supabase project by running the following command:
+### Development
 
 ```bash
-pnpm --filter web supabase db push
+# Start development server
+pnpm run dev
+
+# Build for production
+pnpm run build
+
+# Start production server
+pnpm run start
 ```
 
-This command will push the migration to the Supabase project.
+## 🚀 Deployment
 
-#### 3. Set the Supabase Callback URL
+### Deploy to Vercel
 
-When working with a remote Supabase project, you will need to set the Supabase Callback URL.
+1. Push your code to GitHub
+2. Import project in Vercel
+3. Set environment variables in Vercel dashboard
+4. Deploy
 
-Please set the callback URL in the Supabase project settings to the following URL:
+### Environment Variables for Production
 
-`<url>/auth/callback`
+Make sure to set all environment variables in your hosting provider:
 
-Where `<url>` is the URL of your application.
+- `NEXT_PUBLIC_SITE_URL` - Your production URL
+- `NEXT_PUBLIC_SUPABASE_URL` - Your Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Your Supabase anon key
+- `SUPABASE_SERVICE_ROLE_KEY` - Your Supabase service role key
+- `SUPABASE_GOOGLE_CLIENT_ID` - Google OAuth client ID (if using)
+- `SUPABASE_GOOGLE_CLIENT_SECRET` - Google OAuth client secret (if using)
 
-#### 4. Deploy to Vercel or any other hosting provider
+### Configure Supabase Callback URLs
 
-You can deploy your application to any hosting provider that supports Next.js.
+In your Supabase project dashboard, add your production URL to:
+- **Authentication** → **URL Configuration** → **Redirect URLs**: `https://your-domain.com/auth/callback`
 
-#### 5. Deploy to Cloudflare
+## 🐛 Troubleshooting
 
-The configuration should work as is, but you need to set the runtime to `edge` in the root layout file (`apps/web/app/layout.tsx`).
+### Supabase Not Starting
 
-```tsx
-export const runtime = 'edge';
-```
+- **Issue**: Docker daemon not running
+- **Solution**: Start Docker Desktop or your Docker daemon
 
-Remember to enable Node.js compatibility in the Cloudflare dashboard.
+### Authentication Not Working
 
-## Contributing
+- **Issue**: Redirect URI mismatch
+- **Solution**: Ensure callback URLs are correctly configured in Supabase Dashboard and OAuth providers
 
-Contributions for bug fixed are welcome! However, please open an issue first to discuss your ideas before making a pull request.
+### Types Not Generated
 
-## License
+- **Issue**: Supabase not running or migrations not applied
+- **Solution**: Run `pnpm run supabase:web:start` and then `pnpm run supabase:web:typegen`
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
+### Posts Not Showing
 
-## Support
+- **Issue**: Migrations not applied
+- **Solution**: Run `pnpm run supabase:web:reset` to apply migrations
 
-No support is provided for this kit. Feel free to open an issue if you have any questions or need help, but there is no guaranteed response time, nor guarantee a fix.
+## 📝 License
 
-For dedicated support, priority fixes, and advanced features, [check out our full version](https://makerkit.dev).
+This project is licensed under the MIT License.
+
+## 🙏 Acknowledgments
+
+- Built with [Makerkit](https://makerkit.dev) - Next.js Supabase SaaS Starter Kit
+- UI components from [Shadcn UI](https://shadcn.com/)
+- Database and authentication powered by [Supabase](https://supabase.com/)
